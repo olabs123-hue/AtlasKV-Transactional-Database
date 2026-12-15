@@ -4,6 +4,8 @@ A self-contained educational storage-engine project demonstrating concepts relev
 
 > This is **not** FoundationDB, a distributed database, or a production SQL engine. Standard \`Database\` transactions remain in-memory until a snapshot; a new experimental single-process \`DurableStore\` facade supports fsync-backed write-ahead logging. See [Limitations](#limitations).
 
+**For recruiters:** [Architecture, evidence, benchmarks and interview walkthrough](docs/PORTFOLIO_EVIDENCE.md). The standalone `Database` API is in-memory; the separate `DurableStore` is an experimental WAL facade. These must not be conflated.
+
 ## Quick start
 
 Requirements: CMake >= 3.16, C++17 compiler (GCC, Clang or MSVC), and a terminal.
@@ -104,7 +106,7 @@ ctest --test-dir build --output-on-failure
 
 Tests cover basic CRUD, read-your-writes, historical reads, conflicts, delete and rollback, indexed filtering, scan filtering, snapshot round-trip, corrupted snapshots, load invalidation, and concurrent writers. CI runs the build and test on Ubuntu.
 
-**Local reference measurement (21 Oct 2026, this execution environment):** 100,000 single-key in-memory commits in 0.228591 s, approximately **437,462 transactions/sec**. This is a single local run, not a guaranteed result or an end-to-end database benchmark. Run the benchmark on your own machine and report your own measured result.
+**Local reference measurement (21 Oct 2026, this execution environment):** 100,000 single-key in-memory commits in 0.228591 s, approximately **437,462 transactions/sec**. This is a single local run, not a guaranteed result or an end-to-end database benchmark. The historical number is from one local run, not CI. For reproducible five-trial CI evidence, see [the repeated benchmark procedure](docs/PORTFOLIO_EVIDENCE.md) and the `repeatable-benchmark` GitHub Actions artifact. Do not replace this historical number with an unverified new result.
 
 ## Limitations
 

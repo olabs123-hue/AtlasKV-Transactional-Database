@@ -11,3 +11,22 @@ jobs:
         run: cmake --build build --parallel
       - name: Test
         run: ctest --test-dir build --output-on-failure
+
+  repeatable-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure Release
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: Build benchmark
+        run: cmake --build build --target atlaskv_bench --parallel 2
+      - name: Run five independent in-memory trials
+        run: python3 scripts/repeated_benchmark.py --trials 5 --output artifacts/atlaskv_inmemory_benchmark.json
+      - name: Upload raw benchmark evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlaskv-inmemory-repeated
+          path: artifacts/atlaskv_inmemory_benchmark.json
+          if-no-files-found: error
+          retention-days: 60

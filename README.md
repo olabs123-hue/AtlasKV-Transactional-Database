@@ -4,7 +4,9 @@ A self-contained educational storage-engine project demonstrating concepts relev
 
 > This is **not** FoundationDB, a distributed database, or a production SQL engine. Standard \`Database\` transactions remain in-memory until a snapshot; a new experimental single-process \`DurableStore\` facade supports fsync-backed write-ahead logging. See [Limitations](#limitations).
 
-**For recruiters:** [Architecture, evidence, benchmarks and interview walkthrough](docs/PORTFOLIO_EVIDENCE.md). The standalone `Database` API is in-memory; the separate `DurableStore` is an experimental WAL facade. These must not be conflated.\n\n## Quick start
+**For recruiters:** [Architecture, evidence, benchmarks and interview walkthrough](docs/PORTFOLIO_EVIDENCE.md). The standalone `Database` API is in-memory; the separate `DurableStore` is an experimental WAL facade. These must not be conflated.
+
+## Quick start
 
 Requirements: CMake >= 3.16, C++17 compiler (GCC, Clang or MSVC), and a terminal.
 

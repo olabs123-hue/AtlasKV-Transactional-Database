@@ -106,7 +106,9 @@ ctest --test-dir build --output-on-failure
 
 Tests cover basic CRUD, read-your-writes, historical reads, conflicts, delete and rollback, indexed filtering, scan filtering, snapshot round-trip, corrupted snapshots, load invalidation, and concurrent writers. CI runs the build and test on Ubuntu.
 
-**Local reference measurement (21 Oct 2026, this execution environment):** 100,000 single-key in-memory commits in 0.228591 s, approximately **437,462 transactions/sec**. This is a single local run, not a guaranteed result or an end-to-end database benchmark. The historical number is from one local run, not CI. For reproducible five-trial CI evidence, see [the repeated benchmark procedure](docs/PORTFOLIO_EVIDENCE.md) and the `repeatable-benchmark` GitHub Actions artifact. Do not replace this historical number with an unverified new result.
+**Verified repeated GitHub Actions measurement (15 December 2026):** In [successful main-branch CI run 49667862088](https://github.com/olabs123-hue/AtlasKV-Transactional-Database/actions/runs/49667862088), the uploaded `atlaskv-inmemory-repeated` JSON artifact records five independent fresh-process trials of **100,000 sequential single-key in-memory commits each** (500,000 total). Observed throughput was **1,049,211–1,121,632 commits/s**, with a **five-trial median of 1,078,483 commits/s (~1.08M/s)** on a GitHub-hosted Intel Xeon 6975P-C runner. This is **only the original in-memory `Database` benchmark**: it excludes WAL, `fsync`, snapshots, networking, external services, and concurrent commit workloads. It is not durable transaction throughput or a production performance guarantee. The measured numbers and per-trial raw stdout are preserved in the run artifact; see [benchmark procedure](docs/PORTFOLIO_EVIDENCE.md).
+
+**Historical comparison:** A separate single local run on 21 October 2026 measured 100,000 in-memory commits in 0.228591 s (~437,462/s), on a different execution environment. These observations do not establish a causal optimization or comparable hardware conditions.
 
 ## Limitations
 
